@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TouchInfo Campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>TouchInfo Campus</h1>
+      <p class="sub">Courses, assignments, announcements, timetable and campus map, readable by touch and by voice on the DotPad.</p>
+    </div>
+    <span id="connPill" class="pill">Simulator</span>
+  </header>
+
+  <main class="grid">
+    <nav class="panel tree" aria-label="Navigation tree">
+      <h2 class="h-s">Navigation</h2>
+      <ul id="tree" role="tree"></ul>
+      <form id="addForm" class="add" autocomplete="off">
+        <p id="addTarget"></p>
+        <label for="addName">Name of the new item</label>
+        <input id="addName" maxlength="40" required>
+        <label for="addText">Detail, read aloud</label>
+        <textarea id="addText" rows="2" maxlength="200"></textarea>
+        <button class="btn" type="submit">Add to the tree</button>
+      </form>
+    </nav>
+
+    <section id="content" class="content" aria-live="polite"></section>
+
+    <aside class="padcol" aria-label="DotPad simulator">
+      <div class="device">
+        <div class="dev-top"><span id="padTitle" class="dev-title"></span><span id="padCount" class="dev-count"></span></div>
+        <canvas id="padCanvas" width="600" height="400" role="img" aria-label="DotPad tactile surface, 60 by 40 dots"></canvas>
+        <div class="cats" role="group" aria-label="Category buttons">
+          <button type="button" class="cat" data-cat="dash"><b>1</b>Today</button>
+          <button type="button" class="cat" data-cat="courses"><b>2</b>Courses</button>
+          <button type="button" class="cat" data-cat="week"><b>3</b>Week</button>
+          <button type="button" class="cat" data-cat="map"><b>4</b>Campus</button>
+        </div>
+        <div class="nav3">
+          <button type="button" id="prev" aria-label="Previous item">◀</button>
+          <button type="button" id="center">Audio</button>
+          <button type="button" id="next" aria-label="Next item">▶</button>
+        </div>
+      </div>
+      <fieldset class="modes">
+        <legend>Feedback</legend>
+        <label><input type="radio" name="mode" value="tactile"> Touch</label>
+        <label><input type="radio" name="mode" value="audio"> Voice</label>
+        <label><input type="radio" name="mode" value="both" checked> Both</label>
+      </fieldset>
+      <p id="said" class="said" aria-live="polite"></p>
+      <details class="ble">
+        <summary>Bluetooth connection</summary>
+        <div class="f">
+          <label for="svc">Service UUID</label>
+          <input id="svc" placeholder="e.g. 0xFFE0 or a full UUID" autocapitalize="off" spellcheck="false">
+          <label for="chr">Write characteristic UUID</label>
+          <input id="chr" placeholder="e.g. 0xFFE1" autocapitalize="off" spellcheck="false">
+          <label for="fmt">Format sent</label>
+          <select id="fmt" class="sel">
+            <option value="ascii" selected>Readable 60×40 grid (# = raised dot)</option>
+            <option value="text">Short text (title and sentence)</option>
+            <option value="bits">Binary (1 bit per dot)</option>
+          </select>
+        </div>
+        <div class="acts">
+          <button type="button" class="btn" id="bleConnect">Connect</button>
+          <button type="button" class="btn btn--ghost" id="bleSend">Send screen</button>
+          <button type="button" class="btn btn--ghost" id="bleOff">Disconnect</button>
+        </div>
+        <p id="bleMsg">Bluetooth uses Web Bluetooth. Use Chrome or Edge on a computer, on an https page or localhost. Safari on iPad does not support it.</p>
+        <p>By default each screen is sent as a readable grid. For a real DotPad, replace the encodeFrame function with the encoding from the DotPad SDK.</p>
+      </details>
+    </aside>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
