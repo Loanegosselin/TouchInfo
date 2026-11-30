@@ -150,7 +150,6 @@ TouchInfo Campus is currently an active prototype demonstrating tactile LMS inte
 
 ## Team
 
-Developed alongside the core **TouchInfo** ecosystem:
+- [Loane Gosselin](https://github.com/Loanegosselin)
 - [Lyanh Renkin](https://github.com/renlahh)
 - [Evangéline Vuchot](https://github.com/EvangelineVuchot)
-- [Loane Gosselin](https://github.com/Loanegosselin)
