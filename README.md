@@ -51,6 +51,10 @@ I could not see the BlueS interface, so button names below may differ slightly. 
 5. The badge at the top changes to **Connected · device name**.
 6. Click **Send screen**, then navigate: buttons 1 to 4, arrow keys, or click a row. Each screen is sent automatically.
 
+### Navigate directly from the DotPad
+
+There is no Audio button on the DotPad. Press and hold any of the four square buttons for about half a second to open or exit the tree menu. In the menu, the four square buttons select the matching numbered option shown on the tactile display; the left and right triangles browse additional pages. Choose **Back** to return to the previous level. The menu also contains **Feedback mode**, where you can choose Touch, Voice or Both. Outside the menu, the four square buttons remain shortcuts for Today, Courses, Week and Campus. Press **M** on the keyboard to open or close the menu.
+
 ### What you should see in BlueS
 
 A title line, then 40 lines of 60 characters:

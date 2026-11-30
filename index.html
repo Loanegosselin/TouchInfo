@@ -39,16 +39,15 @@
       <div class="device">
         <div class="dev-top"><span id="padTitle" class="dev-title"></span><span id="padCount" class="dev-count"></span></div>
         <canvas id="padCanvas" width="600" height="400" role="img" aria-label="DotPad tactile surface, 60 by 40 dots"></canvas>
-        <div class="cats" role="group" aria-label="Category buttons">
-          <button type="button" class="cat" data-cat="dash"><b>1</b>Today</button>
-          <button type="button" class="cat" data-cat="courses"><b>2</b>Courses</button>
-          <button type="button" class="cat" data-cat="week"><b>3</b>Week</button>
-          <button type="button" class="cat" data-cat="map"><b>4</b>Campus</button>
-        </div>
-        <div class="nav3">
-          <button type="button" id="prev" aria-label="Previous item">◀</button>
-          <button type="button" id="center">Audio</button>
-          <button type="button" id="next" aria-label="Next item">▶</button>
+        <div class="pad-controls">
+          <button type="button" id="prev" class="pad-arrow" aria-label="Previous item">◀</button>
+          <div class="cats" role="group" aria-label="Category buttons">
+            <button type="button" class="cat" data-cat="dash" title="Hold to open or exit the tree menu"><b>1</b><span>Today</span></button>
+            <button type="button" class="cat" data-cat="courses" title="Hold to open or exit the tree menu"><b>2</b><span>Courses</span></button>
+            <button type="button" class="cat" data-cat="week" title="Hold to open or exit the tree menu"><b>3</b><span>Week</span></button>
+            <button type="button" class="cat" data-cat="map" title="Hold to open or exit the tree menu"><b>4</b><span>Campus</span></button>
+          </div>
+          <button type="button" id="next" class="pad-arrow" aria-label="Next item">▶</button>
         </div>
       </div>
       <fieldset class="modes">
