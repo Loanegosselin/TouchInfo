@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip-link" href="#padControls">Skip to DotPad controls</a>
 <div class="wrap">
   <header class="top">
     <div>
@@ -23,7 +22,7 @@
   <main class="grid">
     <nav class="panel tree" aria-label="Navigation tree">
       <h2 class="h-s">Navigation</h2>
-      <ul id="tree"></ul>
+      <ul id="tree" role="tree"></ul>
       <form id="addForm" class="add" autocomplete="off">
         <p id="addTarget"></p>
         <label for="addName">Name of the new item</label>
@@ -39,8 +38,8 @@
     <aside class="padcol" aria-label="DotPad simulator">
       <div class="device">
         <div class="dev-top"><span id="padTitle" class="dev-title"></span><span id="padCount" class="dev-count"></span></div>
-        <canvas id="padCanvas" width="600" height="400" role="img" tabindex="0" aria-labelledby="padTitle" aria-describedby="said"></canvas>
-        <div class="pad-controls" id="padControls" role="group" aria-label="DotPad controls" tabindex="-1">
+        <canvas id="padCanvas" width="600" height="400" role="img" aria-label="DotPad tactile surface, 60 by 40 dots"></canvas>
+        <div class="pad-controls">
           <button type="button" id="prev" class="pad-arrow" aria-label="Previous item">◀</button>
           <div class="cats" role="group" aria-label="Category buttons">
             <button type="button" class="cat" data-cat="dash" title="Hold to open or exit the tree menu"><b>1</b><span>Today</span></button>
