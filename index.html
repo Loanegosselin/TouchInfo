@@ -77,7 +77,7 @@
           <button type="button" class="btn btn--ghost" id="bleOff">Disconnect</button>
         </div>
         <p id="bleMsg">Bluetooth uses Web Bluetooth. Use Chrome or Edge on a computer, on an https page or localhost. Safari on iPad does not support it.</p>
-        <p>By default each screen is sent as a readable grid. For a real DotPad, replace the encodeFrame function with the encoding from the DotPad SDK.</p>
+        <p>The default payload is a readable 60×40 ASCII grid. The BlueS simulator must accept this format; UUIDs alone do not define how the DotPad data is encoded. If needed, adapt the encodeFrame function.</p>
       </details>
     </aside>
   </main>

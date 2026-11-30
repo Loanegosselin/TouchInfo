@@ -441,8 +441,13 @@ function sendFrame(b){
     else if(c.writeValueWithResponse)await c.writeValueWithResponse(part);
     else await c.writeValue(part)}}).catch(function(err){bleMsg('Send failed: '+(err&&err.message?err.message:err))});
 }
-$('#svc').value='49535343-fe7d-4ae5-8fa9-9fafd205e455';$('#chr').value='49535343-1e4d-4bd9-ba61-23c647249616';
-try{$('#svc').value=localStorage.getItem('ti-svc')||$('#svc').value;$('#chr').value=localStorage.getItem('ti-chr')||$('#chr').value}catch(e){}
+var DEFAULT_SVC='49535343-fe7d-4ae5-8fa9-9fafd205e455',DEFAULT_CHR='49525243-1e4d-4bd9-ba61-23c647249616';
+$('#svc').value=DEFAULT_SVC;$('#chr').value=DEFAULT_CHR;
+try{
+  var savedSvc=localStorage.getItem('ti-svc'),savedChr=localStorage.getItem('ti-chr');
+  if(savedSvc&&savedSvc.toLowerCase()!=='49535343-fe7d-4ae5-8fafd205e455')$('#svc').value=savedSvc;
+  if(savedChr&&savedChr.toLowerCase()!=='49535343-1e4d-4bd9-ba61-23c647249616')$('#chr').value=savedChr;
+}catch(e){}
 $('#bleConnect').addEventListener('click',async function(){
   if(!navigator.bluetooth){bleMsg('Web Bluetooth is not available in this browser. Use Chrome or Edge, on https or localhost.');return}
   var sv=parseUuid($('#svc').value),ch=parseUuid($('#chr').value);

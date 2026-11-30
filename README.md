@@ -38,14 +38,14 @@ I could not see the BlueS interface, so button names below may differ slightly. 
 2. Open BlueS and start a **simulated device** in peripheral (server) mode.
 3. Set up this service:
    - Service: `49535343-FE7D-4AE5-8FA9-9FAFD205E455`
-   - A characteristic with the **Write** or **Write Without Response** property. UUID `49535343-1E4D-4BD9-BA61-23C647249616` is often read-only. If BlueS lets you add one, use `49535343-8841-43F4-A8D4-ECBE34729BB3`.
+   - Characteristic: `49525243-1E4D-4BD9-BA61-23C647249616`, with the **Write** or **Write Without Response** property.
 4. Give the device a simple name (for example `DotPadSim`) and start **advertising**. "Waiting for connection" alone does not prove the device is advertising.
 5. **Keep BlueS open in the foreground and the iPad unlocked** during the tests. iOS stops advertising when an app goes to the background.
 
 ### On the computer (the page)
 
 1. Open the page (step 1).
-2. In the right-hand column, open **Bluetooth connection**.
+2. Under the DotPad, open **Bluetooth connection**.
 3. Check the two UUIDs, already filled in. Keep the format **Readable 60×40 grid**.
 4. Click **Connect**, then choose the iPad in the browser window.
 5. The badge at the top changes to **Connected · device name**.
@@ -57,7 +57,7 @@ There is no Audio button on the DotPad. Press and hold any of the four square bu
 
 ### What you should see in BlueS
 
-A title line, then 40 lines of 60 characters:
+A title line, then 40 lines of 60 characters. This is the current default payload sent over BLE:
 
 ```
 == Next class ==
@@ -67,7 +67,7 @@ A title line, then 40 lines of 60 characters:
 ...
 ```
 
-`#` is a raised dot and `.` a lowered one. It is the same picture as on the simulator. One screen is about 2.4 KB, sent in 20-byte chunks, so allow a few seconds. The **Short text** format is almost instant.
+`#` is a raised dot and `.` a lowered one. One screen is about 2.4 KB, sent in 20-byte chunks, so allow a few seconds. The **Short text** format is almost instant. UUIDs identify the BLE service and characteristic, but do not specify the payload protocol; the BlueS simulator must accept this ASCII grid for the display to match.
 
 ## 3. If it does not work
 
@@ -82,11 +82,11 @@ A title line, then 40 lines of 60 characters:
 | Nothing shows in BlueS | Try the **Short text** format, then check whether BlueS shows a log, received values or hexadecimal |
 | Linux | Chrome must be able to reach the system Bluetooth. If needed, enable Web Bluetooth in `chrome://flags` |
 
-## 4. Moving to a real DotPad
+## 4. DotPad payload format
 
-The UUIDs above describe a generic serial channel. A real DotPad most likely expects the commands from its own SDK, not a raw grid of dots.
+The current default is a readable 60×40 ASCII grid. If the BlueS simulator expects a different format, update the `encodeFrame` function in `js/app.js`. A real DotPad may expect commands from its own SDK, not a raw grid of dots.
 
-In `js/app.js`, find the `encodeFrame` function. It is the only place to replace with the SDK encoding. Everything else (navigation, pictograms, audio, routes) stays the same. Also check the real grid size in the manufacturer's documentation: the page assumes 60 × 40 dots (constants `W` and `H`).
+Also check the real grid size in the manufacturer's documentation: the page assumes 60 × 40 dots (constants `W` and `H`).
 
 ## 5. Where to change what
 
