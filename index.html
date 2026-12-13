@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -66,7 +66,8 @@
           <input id="chr" placeholder="e.g. 0xFFE1" autocapitalize="off" spellcheck="false">
           <label for="fmt">Format sent</label>
           <select id="fmt" class="sel">
-            <option value="ascii" selected>Readable 60×40 grid (# = raised dot)</option>
+            <option value="dotpad" selected>DotPad 320 protocol (recommended)</option>
+            <option value="ascii">Readable 60×40 grid (# = raised dot)</option>
             <option value="text">Short text (title and sentence)</option>
             <option value="bits">Binary (1 bit per dot)</option>
           </select>
@@ -76,8 +77,8 @@
           <button type="button" class="btn btn--ghost" id="bleSend">Send screen</button>
           <button type="button" class="btn btn--ghost" id="bleOff">Disconnect</button>
         </div>
-        <p id="bleMsg">Bluetooth uses Web Bluetooth. Use Chrome or Edge on a computer, on an https page or localhost. Safari on iPad does not support it.</p>
-        <p>The default payload is a readable 60×40 ASCII grid. The BlueS simulator must accept this format; UUIDs alone do not define how the DotPad data is encoded. If needed, adapt the encodeFrame function.</p>
+        <p id="bleMsg">Bluetooth uses Web Bluetooth. Use Chrome or Edge on the computer, on an https page or localhost.</p>
+        <p>The default sends DotPad 320 binary display packets over the standard UART service. Text, ASCII and raw-bits modes are diagnostic formats, not DotPad display commands. BlueS must expose the same writable GATT service and characteristic.</p>
       </details>
     </aside>
   </main>
